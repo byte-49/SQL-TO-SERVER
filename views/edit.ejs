@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Edit User</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+      }
+      form {
+        display: inline-block;
+        margin-top: 50px;
+        padding: 20px;
+        border: 1px solid #888;
+        border-radius: 8px;
+      }
+      input {
+        display: block;
+        margin: 10px 0;
+        padding: 8px;
+        width: 250px;
+      }
+      button {
+        padding: 8px 15px;
+        cursor: pointer;
+      }
+      a {
+        display: block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: blue;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Edit User</h1>
+
+    <form method="POST" action="/user/<%= user.id %>/edit">
+      <input
+        type="text"
+        name="username"
+        placeholder="Username"
+        value="<%= user.username %>"
+        required
+      />
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        value="<%= user.email %>"
+        required
+      />
+      <input
+        type="text"
+        name="password"
+        placeholder="Password"
+        value="<%= user.password %>"
+        required
+      />
+      <button type="submit">Update User</button>
+    </form>
+
+    <a href="/user">Back to Users</a>
+  </body>
+</html>

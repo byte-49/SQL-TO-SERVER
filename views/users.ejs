@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>User List</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 80%;
+        margin: auto;
+      }
+      th,
+      td {
+        border: 1px solid #888;
+        padding: 8px 12px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      h1,
+      form {
+        text-align: center;
+      }
+      a {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        text-decoration: none;
+        color: blue;
+      }
+      input[type="text"] {
+        padding: 5px;
+        width: 200px;
+      }
+      button {
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+
+    
+    </style>
+  </head>
+  <body>
+    <h1>All Users</h1>
+
+    <!-- 🔍 Search Form -->
+    <form method="GET" action="/user">
+      <input
+        type="text"
+        name="search"
+        placeholder="Search by username or email"
+        value="<%= search || '' %>"
+      />
+      <button type="submit">Search</button>
+    </form>
+    <br />
+
+    <!-- 📋 User Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th colspan="2">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(user => { %>
+        <tr>
+          <td><%= user.id %></td>
+          <td><%= user.username %></td>
+          <td><%= user.email %></td>
+          <td>
+            <!-- 🗑️ Delete Button -->
+            <form
+              method="POST"
+              action="/delete/<%= user.id %>"
+              style="display: inline"
+            >
+              <button type="submit" onclick="return confirm('Are you sure?')">
+                Delete
+              </button>
+            </form>
+          </td>
+          <td>
+            <form method="get" action="/user/<%=user.id%>/edit">
+              <button>Edit username</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <a href="/">Back to Home</a>
+  </body>
+</html>
